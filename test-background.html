@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Background Connection</title>
+</head>
+<body>
+  <h1>Test Background Service Worker</h1>
+  <button id="testBtn">Test Connection</button>
+  <div id="result"></div>
+
+  <script>
+    document.getElementById('testBtn').addEventListener('click', () => {
+      const result = document.getElementById('result');
+      result.textContent = 'Sending message...';
+
+      chrome.runtime.sendMessage({ action: 'ping' }, (response) => {
+        if (chrome.runtime.lastError) {
+          result.textContent = 'ERROR: ' + chrome.runtime.lastError.message;
+          result.style.color = 'red';
+        } else {
+          result.textContent = 'SUCCESS: ' + JSON.stringify(response);
+          result.style.color = 'green';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

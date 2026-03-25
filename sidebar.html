@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Sidebar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="sidebar-container">
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="nav-group">
+        <!-- Home Button -->
+        <button id="navHome" class="icon-btn active" aria-label="Home">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </button>
+        <!-- Timer Button -->
+        <button id="navTimer" class="icon-btn" aria-label="Timer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </button>
+        <!-- Classes Button -->
+        <button id="navClasses" class="icon-btn" aria-label="Classes">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </button>
+        <!-- Notebook/Notes Button -->
+        <button id="navNotes" class="icon-btn" aria-label="Notes">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </button>
+        <!-- Bell/Pending (Optional, or maybe integrate into Home badge) -->
+        <button id="pendingTasksIndicator" class="icon-btn" aria-label="Pending Tasks">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span id="pendingCount" class="badge">0</span>
+        </button>
+      </div>
+
+      <div class="actions-group" style="display: flex; gap: 8px;">
+        <!-- Reschedule / Snooze Button -->
+        <button id="rescheduleBtn" class="icon-btn hidden" aria-label="Reschedule Overdue"
+          title="Move overdue tasks to tomorrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <polyline points="23 20 23 14 17 14"></polyline>
+            <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+          </svg>
+        </button>
+
+        <button id="addTaskToggle" class="icon-btn add-btn" aria-label="Add Task">
+          <!-- Plus Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hidden Filters (Can be re-enabled if needed, keeping minimal for now) -->
+    <div class="filter-section hidden">
+      <!-- ... -->
+    </div>
+
+    <!-- HOME VIEW -->
+    <div id="homeView">
+      <!-- Add Task Form -->
+      <div id="formContainer" class="form-container hidden">
+        <form id="addTaskForm" class="glass-form">
+          <input type="text" id="taskTitle" placeholder="What needs to be done?" required autocomplete="off">
+
+          <div class="form-row">
+            <!-- Custom Category Select -->
+            <div class="custom-field">
+              <label class="field-label">Category</label>
+              <div id="categorySelect" class="custom-select-container">
+                <input type="hidden" id="taskCategory" value="Work">
+                <div class="select-trigger" tabindex="0">
+                  <span class="selected-text">Work</span>
+                  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+                <div class="select-options hidden">
+                  <div class="option" data-value="Work">Work</div>
+                  <div class="option" data-value="Personal">Personal</div>
+                  <div class="option" data-value="Study">Study</div>
+                  <div class="option" data-value="Shopping">Shopping</div>
+                  <div class="option" data-value="Health">Health</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom Date Picker -->
+            <div class="custom-field">
+              <label class="field-label">Due Date</label>
+              <div id="datePicker" class="custom-date-picker-container">
+                <input type="hidden" id="taskDueDate">
+                <div class="date-trigger" tabindex="0">
+                  <span class="selected-date">Today</span>
+                  <svg class="calendar-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </div>
+                <div class="calendar-dropdown hidden">
+                  <div class="calendar-header">
+                    <button type="button" class="month-nav prev-month">&lt;</button>
+                    <span class="current-month">January 2026</span>
+                    <button type="button" class="month-nav next-month">&gt;</button>
+                  </div>
+                  <div class="calendar-grid">
+                    <!-- Days will be rendered by JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="cancelFormBtn" class="btn-cancel">Cancel</button>
+            <button type="submit" class="btn-submit">Add Task</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tasks List -->
+      <div id="tasksList" class="tasks-list">
+        <!-- Tasks will be dynamically added here -->
+      </div>
+      <div id="emptyState" class="empty-state hidden">
+        <p>All caught up!</p>
+      </div>
+    </div>
+
+    <!-- TIMER VIEW -->
+    <div id="timerView" class="hidden">
+      <div class="timer-container glass-form">
+        <div class="timer-display">
+          <span id="timerH">00</span>:<span id="timerM">00</span>:<span id="timerS">00</span>
+        </div>
+
+        <div class="timer-inputs">
+          <div class="time-field">
+            <input type="number" id="inputH" min="0" max="99" placeholder="00">
+            <label>H</label>
+          </div>
+          <div class="time-field">
+            <input type="number" id="inputM" min="0" max="59" placeholder="00">
+            <label>M</label>
+          </div>
+          <div class="time-field">
+            <input type="number" id="inputS" min="0" max="59" placeholder="00">
+            <label>S</label>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button id="startTimerBtn" class="btn-submit">Start</button>
+          <button id="resetTimerBtn" class="btn-cancel">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLASSES VIEW -->
+    <div id="classesView" class="hidden">
+      <div class="classes-container">
+        <!-- Agent Status -->
+        <div class="agent-status glass-form">
+          <div class="status-header">
+            <h3>Class Navigator AI</h3>
+            <button id="toggleAgentBtn" class="btn-toggle">
+              <span id="agentStatusText">Start</span>
+            </button>
+          </div>
+          <div id="agentInfo" class="status-info">
+            <p class="status-line">Status: <span id="agentStatusIndicator">Stopped</span></p>
+            <p class="status-line">Next check: <span id="nextCheckTime">-</span></p>
+          </div>
+        </div>
+
+        <!-- Upcoming Classes -->
+        <div class="upcoming-classes">
+          <h3 class="section-divider">Upcoming Classes</h3>
+          <div id="classesList" class="classes-list">
+            <div class="empty-state-classes">
+              <p>No upcoming classes found</p>
+              <button id="syncCalendarBtn" class="btn-submit">Sync Calendar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings -->
+        <div class="agent-settings glass-form">
+          <h3>Settings</h3>
+          <div class="setting-row">
+            <label>Buffer Time (minutes)</label>
+            <input type="number" id="bufferTimeInput" min="1" max="30" value="5">
+          </div>
+          <div class="setting-row">
+            <label>Check Interval (minutes)</label>
+            <input type="number" id="checkIntervalInput" min="1" max="60" value="5">
+          </div>
+          <button id="saveSettingsBtn" class="btn-submit">Save Settings</button>
+        </div>
+
+        <!-- Mock Data Testing -->
+        <div class="mock-testing glass-form">
+          <h3>🧪 Mock Data Testing</h3>
+          <div class="setting-row">
+            <label>Enable Mock Mode</label>
+            <button id="toggleMockModeBtn" class="btn-toggle" data-enabled="false">
+              <span id="mockModeText">Off</span>
+            </button>
+          </div>
+          <div id="mockScenarioContainer" class="setting-row hidden">
+            <label>Test Scenario</label>
+            <select id="mockScenarioSelect" class="scenario-select">
+              <option value="urgent-class">Urgent Class (12 min)</option>
+              <option value="class-30min">Class in 30 minutes</option>
+              <option value="class-far-away">Far Away Class (20+ min)</option>
+              <option value="back-to-back">Back-to-back Classes</option>
+              <option value="already-late">Already Late</option>
+              <option value="multiple-upcoming">Multiple Classes</option>
+              <option value="all-day-event">All-day Event</option>
+              <option value="close-by-class">Close By (5 min)</option>
+              <option value="complex-schedule">Complex Schedule</option>
+            </select>
+          </div>
+          <div id="mockStatus" class="mock-status hidden">
+            <p class="status-indicator">📋 Using mock data</p>
+          </div>
+        </div>
+
+        <!-- Manual Test -->
+        <div class="manual-test glass-form">
+          <h3>Test Features</h3>
+          <button id="testLocationBtn" class="btn-submit">Test Current Location</button>
+          <button id="manualCheckBtn" class="btn-submit">Manual Class Check</button>
+          <div id="testResults" class="test-results"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTES VIEW -->
+    <div id="notesView" class="hidden">
+      <!-- Notes List View -->
+      <div id="notesListContainer">
+        <div class="status-header">
+          <h3>My Notes</h3>
+          <button id="addNoteBtn" class="btn-toggle">+ New Note</button>
+        </div>
+        <div id="notesList" class="notes-list">
+          <!-- Notes injected here -->
+        </div>
+        <div id="emptyStateNotes" class="empty-state-classes hidden">
+          <p>No notes yet</p>
+          <p style="font-size: 12px; color: #888;">Tap "+ New Note" to start writing</p>
+        </div>
+      </div>
+
+      <!-- Note Editor View -->
+      <div id="noteEditorContainer" class="hidden">
+        <button id="backToNotesBtn" class="btn-back">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Back
+        </button>
+        <div class="editor-wrapper">
+          <textarea id="noteInput" placeholder="Start typing...
+The first line will be the title."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="confirmModal" class="modal-overlay hidden">
+    <div class="modal-glass">
+      <h3 class="modal-title">Delete Task?</h3>
+      <p class="modal-message">This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button id="confirmDeleteBtn" class="btn-confirm-delete">Delete</button>
+        <button id="cancelDeleteBtn" class="btn-cancel-delete">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load services -->
+  <script src="config/api-config.js"></script>
+  <script src="services/mock-data-service.js"></script>
+  <script src="services/calendar-service.js"></script>
+  <script src="services/location-service.js"></script>
+  <script src="services/maps-service.js"></script>
+  <script src="services/vertex-ai-service.js"></script>
+  <script src="services/notification-service.js"></script>
+  <script src="ai/agent-core.js"></script>
+  <script src="sidebar.js"></script>
+</body>
+
+</html>

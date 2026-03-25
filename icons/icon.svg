@@ -1,0 +1,5 @@
+<!-- SVG Icon for the extension - You'll need to convert this to PNG -->
+<svg width="128" height="128" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" fill="#667eea" rx="20"/>
+  <text x="64" y="80" font-size="64" text-anchor="middle" fill="white">📋</text>
+</svg>

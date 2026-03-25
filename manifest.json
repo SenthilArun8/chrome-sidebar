@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "TaskFlow Sidebar",
+  "version": "1.0.0",
+  "description": "A productivity sidebar for managing tasks with priorities, categories, and due dates",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "geolocation",
+    "notifications",
+    "alarms",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "https://*.googleapis.com/*"
+  ],
+  "oauth2": {
+    "client_id": "429243991629-9h96tpkmqa8d9iqsibsipnt9bi9jiq6r.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/calendar.readonly"
+    ]
+  },
+  "side_panel": {
+    "default_path": "sidebar.html"
+  },
+  "action": {
+    "default_title": "Open TaskFlow Sidebar",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L",
+        "mac": "Command+Shift+L"
+      },
+      "description": "Open TaskFlow Sidebar"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
